@@ -1,0 +1,17 @@
+{
+  "name": "cv_5fold_pipeline",
+  "pipeline_cfg": "configs/pipeline.json",
+  "datasets": ["dataset_v0", "cropped"],
+  "folds": 5,
+  "seed": 42,
+  "search_space_path": "configs/cv_search.json",
+  "grid_strategy": "shuffled",
+  "primary_dataset": "cropped",
+  "primary_threshold": 0.8,
+  "primary_target": 0.81,
+  "max_samples": null,
+  "max_runs": 100,
+  "early_stop_patience": 20,
+  "run_final_inference": true,
+  "final_inference_max_samples": null
+}

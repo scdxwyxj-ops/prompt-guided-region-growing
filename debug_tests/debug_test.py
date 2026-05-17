@@ -4,12 +4,19 @@ from __future__ import annotations
 
 import json
 import random
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 from tqdm import tqdm
+
+MAIN_DIR = Path(__file__).resolve().parents[1]
+SAM2_DIR = MAIN_DIR.parent / "sam2"
+for path in (MAIN_DIR, SAM2_DIR):
+    if path.exists() and str(path) not in sys.path:
+        sys.path.insert(0, str(path))
 
 from configs.pipeline_config import PipelineConfig, load_pipeline_config
 from datasets.dataset import load_dataset
@@ -36,7 +43,6 @@ def _set_seed(seed: Optional[int]) -> None:
     np.random.seed(seed)
 
 
-MAIN_DIR = Path(__file__).resolve().parents[1]
 CONSTANTS_PATH = MAIN_DIR / "CONSTANT.json"
 
 
