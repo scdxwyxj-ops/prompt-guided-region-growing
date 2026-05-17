@@ -5,8 +5,8 @@ unsupervised SAM2 segmentation pipeline.
 
 ## Overview
 
-`pipeline.json` is loaded by `debug_tests/debug_test.py` (and any other Python
-entry point that calls `configs.pipeline_config.load_pipeline_config`). Every
+`pipeline.json` is loaded by experiment entry points that call
+`configs.pipeline_config.load_pipeline_config`. Every
 field is validated and converted into typed dataclasses, so missing keys or
 invalid values will raise errors immediately. Update the sections below to
 tune datasets, SLIC pre-processing, iterative prompt expansion, and SAM2
@@ -34,11 +34,10 @@ pipeline.json
   Images are resized and padded so the long edge matches this value.
 - `num_graph_nodes` *(int)* – Upper bound on SLIC superpixels; also controls the
   graph node budget.
-- `slic` *(object)* – Superpixel settings. Historical names are retained, but
-  `method` can switch the backend:
+- `slic` *(object)* – Superpixel settings:
   - `method` *("slic" | "slic_zero" | "felzenszwalb")* – Superpixel generator.
-    `slic` is the historical default; `slic_zero` uses SLIC-zero; `felzenszwalb`
-    uses graph-based image segmentation.
+    `slic` uses standard SLIC; `slic_zero` uses SLIC-zero; `felzenszwalb` uses
+    graph-based image segmentation.
   - `compactness` *(float)* – Colour vs. spatial weighting. Higher → smoother, more
     regular superpixels for SLIC/SLIC-zero.
   - `sigma` *(float)* – Gaussian blur strength before SLIC.
@@ -69,9 +68,8 @@ Controls the iterative prompt-promotion loop (`image_processings.info.Info`).
 - `augment_positive_points` *(bool)* – Enable convex-hull based positive point
   augmentation after promotions.
 - `persist_augmented_points` *(bool)* – Whether convex-hull augmented points are
-  written back into the long-lived positive prompt state. The historical
-  pipeline used augmented points only for the current SAM call, so the default
-  is `false`.
+  written back into the persistent positive prompt state. When false, augmented
+  points are used only for the current SAM call.
 - `use_subset_points` *(bool)* – Whether to run spatial filtering on positive
   prompts (keeps them within a central window and separated by
   `min_point_distance`).
@@ -85,14 +83,12 @@ Controls the iterative prompt-promotion loop (`image_processings.info.Info`).
   positives/negatives (`red` = bright red first, `dark` = darker regions first).
 - `initial_positive_count` *(int)* – Number of seed positive nodes.
 - `initial_center_range` *(list[float, float])* – Normalised min/max window used
-  only for initial positive seeding. The default `[0.3, 0.7]` matches the
-  historical `Node.is_center` behaviour and is intentionally narrower than
-  `center_range`, which is used later for positive point filtering.
+  only for initial positive seeding. This can be narrower than `center_range`,
+  which is used later for positive point filtering.
 - `initial_positive_exclude_edge` *(bool)* – Exclude edge superpixels from
-  initial positive seeding. This preserves the historical centre-node behaviour.
+  initial positive seeding.
 - `initial_negative_color_order` *("descending" | "ascending")* – Edge-node order
-  for initial negative prompts. The historical pipeline used `descending`; use
-  `ascending` only for explicit ablations.
+  for initial negative prompts.
 - `foreground_update_policy` *("global_single_top_logit" | "frontier_single_top_logit" | "frontier_adjacent_or_global_fallback" | "frontier_twohop_or_global_fallback" | "frontier_twohop_component_escape")* –
   How SAM-positive superpixels are committed after each prediction:
   `global_single_top_logit` keeps the current one-best global promotion rule;
@@ -113,10 +109,10 @@ Controls the iterative prompt-promotion loop (`image_processings.info.Info`).
   final mask is chosen. The current main method is
   `heuristic_filter_cluster_middle`: rank masks by heuristic score, retain
   `heuristic_filter_top_k` masks, cluster the retained pool by mask area, then
-  select inside the middle-area cluster. Older strategies remain available for
-  ablation and historical reproduction.
-- `heuristic_filter_top_k` *(int)* – Main Round17 retained-mask hyperparameter.
-  The current validated default is `2`; `1` is the strongest-filter endpoint.
+  select inside the middle-area cluster.
+- `heuristic_filter_top_k` *(int)* – Number of heuristic-ranked masks retained
+  before clustering. The released default is `2`; `1` is the strongest-filter
+  endpoint.
 - `heuristic_filter_min_keep` *(int)* – Lower bound on retained masks. Keep this
   at `1` when sweeping `heuristic_filter_top_k`, otherwise `top_k=1` is masked
   by the minimum.

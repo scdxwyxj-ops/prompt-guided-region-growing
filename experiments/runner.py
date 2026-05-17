@@ -14,7 +14,7 @@ import numpy as np
 
 try:
     import torch
-except Exception:  # pragma: no cover - torch optional in lightweight environments
+except Exception:  # pragma: no cover - torch is optional for metadata-only utilities
     torch = None
 
 ROOT_DIR = Path(__file__).resolve().parents[1]

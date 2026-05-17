@@ -1,8 +1,7 @@
-"""Evaluate Round10 foreground update policies on bounded dataset slices.
+"""Evaluate foreground update policies on bounded dataset slices.
 
 This script keeps the post-selection strategy fixed and changes only the
-superpixel foreground expansion rule. It is intended for greedy validation:
-first run a small slice, then expand only if the direction looks promising.
+superpixel foreground expansion rule.
 """
 
 from __future__ import annotations
@@ -116,7 +115,7 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=ROOT_DIR / "assets" / "round10" / "foreground_update_slice",
+        default=ROOT_DIR / "assets" / "foreground_update_ablation",
     )
     return parser.parse_args()
 

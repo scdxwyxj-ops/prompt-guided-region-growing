@@ -1,12 +1,12 @@
 # Results Snapshot
 
-These results were frozen in the source research workspace before extracting this lightweight paper-code repository.
+This page reports reference results for the released implementation and configuration.
 
-## Core Retain-k Sweep
+## Retained-Mask Selection Sweep
 
-Full-core datasets: `cropped` and `dataset_v0`.
+Datasets: `cropped` and `dataset_v0`.
 
-Base configuration: historical paper configuration with `global_single_top_logit` foreground update and `heuristic_filter_cluster_middle` final selection.
+Base configuration: `configs/pipeline.json`, with the final selector configured as heuristic filtering followed by area-based clustering.
 
 | retain_k | Mean IoU | Cropped IoU | Dataset_v0 IoU | Mean Dice | Mean HD95 |
 | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -18,9 +18,9 @@ Base configuration: historical paper configuration with `global_single_top_logit
 | 10 | 0.827718 | 0.776171 | 0.879266 | 0.896624 | 25.165201 |
 | 15 | 0.827718 | 0.776171 | 0.879266 | 0.896624 | 25.165201 |
 
-Decision: use `retain_k=2`.
+Selected setting: `retain_k=2`.
 
-## WBS/Raabin s110 Protocol
+## Extended Evaluation Protocol
 
 Dataset: `round13_gtbbox_s110`, n = 1145.
 
@@ -34,5 +34,3 @@ Selected setting: `retain_k=2`.
 | HD95 mean | 18.804454 |
 | IoU < 0.75 count | 122 |
 | IoU < 0.50 count | 8 |
-
-This setting improves over the earlier Round14 frozen result on `round13_gtbbox_s110` (IoU around `0.821`) and the remembered manuscript WBS value around `0.8311`.

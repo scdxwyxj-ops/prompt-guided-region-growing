@@ -9,7 +9,7 @@ if [[ $# -lt 1 ]]; then
   echo "Examples:"
   echo "  ./run.sh pipeline --pipeline-cfg configs/pipeline.json"
   echo "  ./run.sh experiments/tune_pipeline_cv.py --config configs/cv_run.json --output-dir assets/cv_tune"
-  echo "  ./run.sh experiments/round17_retain_k_sweep.py --datasets dataset_v0 --retain-k 1 2 3 --output-root assets/retain_k_sweep"
+  echo "  ./run.sh experiments/retain_k_sweep.py --datasets dataset_v0 --retain-k 1 2 3 --output-root assets/retain_k_sweep"
   exit 1
 fi
 

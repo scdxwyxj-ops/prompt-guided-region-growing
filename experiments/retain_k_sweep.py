@@ -1,4 +1,4 @@
-"""Round17 retain-k sweep for unified heuristic-filtered cluster selection."""
+"""Retain-k sweep for heuristic-filtered cluster selection."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ if SAM2_DIR.exists() and str(SAM2_DIR) not in sys.path:
 
 from configs.pipeline_config import load_pipeline_config
 from debug_tests.debug_test import _load_constants
-from experiments.round10_foreground_update_ablation import (
+from experiments.foreground_update_ablation import (
     _prepare_predictor,
     _resolve_device,
     _run_policy_dataset,
@@ -36,8 +36,8 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--config",
         type=Path,
-        default=ROOT_DIR / "assets" / "history" / "experiment_20251008_181323" / "pipeline.json",
-        help="Base pipeline config. Defaults to the current recent-best historical config.",
+        default=ROOT_DIR / "configs" / "pipeline.json",
+        help="Base pipeline config.",
     )
     parser.add_argument("--datasets", nargs="+", default=["cropped", "dataset_v0"])
     parser.add_argument("--retain-k", nargs="+", type=int, default=[1, 2, 3, 5, 8, 10, 15])
@@ -53,7 +53,7 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output-root",
         type=Path,
-        default=ROOT_DIR / "assets" / "round17_retain_k_sweep",
+        default=ROOT_DIR / "assets" / "retain_k_sweep",
     )
     return parser.parse_args()
 
@@ -82,7 +82,7 @@ def _write_markdown(path: Path, rows: List[Dict[str, Any]], datasets: List[str])
         metric_cols.extend([f"{dataset}_mean_iou", f"{dataset}_mean_dice", f"{dataset}_mean_hd95"])
     header = ["retain_k", "mean_iou"] + metric_cols
     lines = [
-        "# Round17 Retain-k Sweep",
+        "# Retain-k Sweep",
         "",
         "| " + " | ".join(header) + " |",
         "| " + " | ".join(["---:"] * len(header)) + " |",
