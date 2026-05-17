@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+
+# Local machine/runtime configuration.
+CONSTANT.json
+configs/tta_config.json
+
+# Generated experiment outputs and heavy assets.
+assets/*
+!assets/.gitkeep
+*.log
+*.pt
+*.pth
+*.ckpt
+
+# Local editor/env files.
+.venv/
+venv/
+.env
+.vscode/

@@ -1,0 +1,12 @@
+numpy
+opencv-python
+scikit-image
+scikit-learn
+scipy
+torch
+torchvision
+tqdm
+matplotlib
+pillow
+einops
+networkx
